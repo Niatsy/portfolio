@@ -224,6 +224,8 @@ h1 span:last-child { padding-left: 0.6em; }
 
 .carte {
   position: relative;
+  /* Tout l'intérieur des cartes est en cqw (% de la largeur de la carte) : texte, marges et pastilles suivent la carte, au zoom comme sur tout écran */
+  container-type: inline-size;
   display: block;
   aspect-ratio: 5 / 7;
   color: inherit;
@@ -246,7 +248,7 @@ a.carte:active { transform: scale(0.98) rotate(0deg); transition-duration: 100ms
   box-shadow: 0 8px 18px rgb(0 0 0 / 0.22);
   transition: box-shadow 300ms ease-out;
 }
-.recto { display: flex; flex-direction: column; padding: 11px; background: var(--equipe); overflow: hidden; }
+.recto { display: flex; flex-direction: column; padding: 4.4cqw; background: var(--equipe); overflow: hidden; }
 .photo { position: relative; flex: 1; min-height: 0; background: var(--blanc); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .a-venir {
@@ -255,20 +257,20 @@ a.carte:active { transform: scale(0.98) rotate(0deg); transition-duration: 100ms
   height: 100%;
   background: var(--blanc);
   font-family: var(--slab);
-  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-size: 22cqw;
   color: var(--equipe);
 }
 /* Nom de la structure du stage, en pastille blanche à la couleur de la carte */
 .entreprise {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  max-width: calc(100% - 16px);
-  padding: 4px 10px;
+  top: 3.2cqw;
+  left: 3.2cqw;
+  max-width: calc(100% - 6.4cqw);
+  padding: 1.6cqw 4cqw;
   border-radius: 999px;
   background: var(--blanc);
   color: var(--equipe);
-  font-size: 0.78rem;
+  font-size: 5cqw;
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
@@ -281,20 +283,20 @@ a.carte:active { transform: scale(0.98) rotate(0deg); transition-duration: 100ms
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 5px 8px 4px;
+  padding: 2cqw 3.2cqw 1.6cqw;
   background: var(--or);
   border-top: 2px solid var(--encre);
   color: var(--encre);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 4.5cqw;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-align: center;
   text-transform: uppercase;
 }
-.bandeau-carte { padding: 10px 4px 2px; color: var(--blanc); }
-.bandeau-carte h3, .bandeau-carte h2 { font-family: var(--slab); font-weight: 400; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.05; text-transform: uppercase; text-wrap: balance; hyphens: auto; } /* mot trop long : rapetissé par ajusterTitres (main.js), jamais coupé */
-.bandeau-carte p { margin-top: 4px; font-family: var(--mono); font-size: 0.8rem; font-weight: 500; text-transform: uppercase; opacity: 0.9; }
+.bandeau-carte { padding: 4cqw 1.6cqw 0.8cqw; color: var(--blanc); }
+.bandeau-carte h3, .bandeau-carte h2 { font-family: var(--slab); font-weight: 400; font-size: 8.3cqw; line-height: 1.05; text-transform: uppercase; text-wrap: balance; hyphens: auto; } /* mot trop long : rapetissé par ajusterTitres (main.js), jamais coupé */
+.bandeau-carte p { margin-top: 1.6cqw; font-family: var(--mono); font-size: 5cqw; font-weight: 500; text-transform: uppercase; opacity: 0.9; }
 
 /* Filtre : seules les cartes choisies restent, elles réapparaissent en fondu */
 #cartes[data-filtre] li:not(.choisi) { display: none; }
@@ -302,13 +304,6 @@ a.carte:active { transform: scale(0.98) rotate(0deg); transition-duration: 100ms
 /* Téléphone : deux cartes par rangée, sinon les cartes font défiler une dizaine d'écrans */
 @media (max-width: 600px) {
   #cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
-  #cartes .recto { padding: 7px; }
-  #cartes .bandeau-carte { padding: 7px 2px 0; }
-  #cartes .bandeau-carte h3 { font-size: 0.9rem; }
-  #cartes .bandeau-carte p { font-size: 0.62rem; }
-  #cartes .entreprise { top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 3px 8px; font-size: 0.68rem; }
-  #cartes .rookie { font-size: 0.58rem; }
-  #cartes .a-venir { font-size: 2.2rem; }
 }
 
 /* Profil : la carte du joueur, et le texte qui s'allume au défilement */
@@ -320,9 +315,9 @@ a.carte:active { transform: scale(0.98) rotate(0deg); transition-duration: 100ms
   gap: clamp(28px, 5vw, 72px);
   padding: clamp(40px, 5vw, 80px) var(--marge);
 }
-.carte-joueur { aspect-ratio: 5 / 7; max-width: 280px; width: 100%; justify-self: center; position: relative; rotate: -3deg; --equipe: var(--encre); }
-.carte-joueur .recto { position: absolute; inset: 0; padding: 14px; box-shadow: 0 24px 50px rgb(21 21 21 / 0.25); }
-.carte-joueur .bandeau-carte h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.carte-joueur { aspect-ratio: 5 / 7; max-width: 280px; width: 100%; justify-self: center; position: relative; rotate: -3deg; --equipe: var(--encre); container-type: inline-size; }
+.carte-joueur .recto { position: absolute; inset: 0; padding: 5cqw; box-shadow: 0 24px 50px rgb(21 21 21 / 0.25); }
+.carte-joueur .bandeau-carte h2 { font-size: 11.4cqw; }
 /* Portrait façon carte imprimée : couleurs un peu poussées */
 .carte-joueur .photo img { object-position: 50% 28%; filter: contrast(1.08) saturate(1.15); }
 .logos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
