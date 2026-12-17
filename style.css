@@ -142,8 +142,12 @@ h1 span:last-child { padding-left: 0.6em; }
    tailles bornées par la hauteur, marges égales en haut et en bas */
 @media (min-width: 861px) {
   .ouverture { min-height: 100svh; padding-block: clamp(76px, 11svh, 120px); }
-  h1 { font-size: min(clamp(2.8rem, 6.4vw, 6rem), 11svh); }
-  .main-cartes { --l-carte: min(clamp(190px, 23vw, 320px), 38svh); height: min(clamp(420px, 50vw, 660px), 74svh); }
+  /* Pas de plafond en pixels : sur grand écran, texte et cartes grandissent avec la largeur, bornés seulement par la hauteur */
+  h1 { font-size: min(max(2.8rem, 6.4vw), 11svh); }
+  .titre { font-size: min(max(1.3rem, 2.2vw), 4svh); }
+  .dispo { font-size: min(max(1.1rem, 1.6vw), 2.9svh); }
+  .contact-rapide { font-size: min(max(1rem, 1.4vw), 2.5svh); }
+  .main-cartes { --l-carte: min(max(190px, 23vw), 38svh); height: min(max(420px, 50vw), 74svh); }
   .main-cartes .carte { width: var(--l-carte); margin-left: calc(var(--l-carte) / -2); }
 }
 

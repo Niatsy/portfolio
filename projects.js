@@ -7,7 +7,7 @@ const PROFIL = {
   recherche: "Recherche une alternance de 12 à 24 mois (1 semaine en formation / 3 semaines en entreprise)",
   bio: "Passionné d'esport, de jeux vidéo et joueur actif, je connais bien les codes des communautés en ligne et les usages des réseaux sociaux. Créatif, rigoureux et force de proposition, je mets ces compétences au service de la conception, de la coordination et de la mise en œuvre de projets événementiels.",
   photo: "images/portrait.jpg", // laisser vide si aucune
-  email: "loganlap22@gmail.com",
+  email: "pro.llogan@gmail.com",
   telephone: "06 68 81 80 22",
   permis: "Permis B · non véhiculé",
   cv: "documents/CV-Logan-Laporte.pdf", // bouton « Mon CV » en haut des sites (laisser vide pour le masquer)
